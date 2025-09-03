@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+     <record id="fetch_data_form_view" model="ir.ui.view">
+            <field name="name">fetch.data.form.view</field>
+            <field name="model">fetch.data</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="url_db1" string="URL"/>
+                        <field name="data_base"/>
+                        <field name="username"/>
+                        <field name="password"/>
+                        <footer>
+                            <button string="Fetch" class="oe_highlight" type="object" name="done"/>
+                        </footer>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+   <record id="create_order_action_new" model="ir.actions.act_window">
+       <field name="name">Create</field>
+       <field name="res_model">fetch.data</field>
+       <field name="view_mode">form</field>
+       <field name="target">new</field>
+   </record>
+
+   <menuitem id="create_order_menu_new" name="Fetch Data"
+             parent="purchase.menu_purchase_root" sequence="99" action="create_order_action_new"/>
+</odoo>
